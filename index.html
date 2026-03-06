@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Sécurité - Évaluation des risques de vol</title>
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <!-- Notre CSS personnalisé -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-shield-halos"></i> Sécurité
+                <i class="fas fa-map-location-dot"></i>
+            </h1>
+            <div class="subhead">
+                Évaluez le risque de vol à main armée dans votre quartier ou commune
+            </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="form-grid">
+            <div class="input-group full-width">
+                <label><i class="fas fa-city"></i> Ville / Commune *</label>
+                <input type="text" class="input-field" id="city" placeholder="ex: Abidjan" value="Abidjan" readonly>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-map-pin"></i> Quartier / Zone *</label>
+                <input type="text" class="input-field" id="district" placeholder="ex: Cocody, Yopougon..." value="Cocody">
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-clock"></i> Période de présence</label>
+                <select class="input-field" id="timeSlot">
+                    <option value="jour">Principalement le jour</option>
+                    <option value="soir" selected>En soirée / nuit</option>
+                    <option value="mixte">Jour et nuit irrégulier</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-person-walking"></i> Mode de déplacement</label>
+                <select class="input-field" id="transport">
+                    <option value="voiture">Voiture personnelle</option>
+                    <option value="transport">Transport en commun</option>
+                    <option value="marche" selected>À pied / trottinette</option>
+                    <option value="moto">Moto / scooter</option>
+                </select>
+            </div>
+
+            <div class="input-group full-width slider-container">
+                <label><i class="fas fa-coins"></i> Niveau de vie apparent dans le quartier</label>
+                <input type="range" id="livingStandard" min="1" max="10" value="6" step="1">
+                <div class="slider-values">
+                    <span>Modeste</span>
+                    <span>Moyen</span>
+                    <span>Aisé</span>
+                </div>
+                <div style="color:#ccddee;">Valeur : <span id="livingStandardValue">6/10</span> (moyen +)</div>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-briefcase"></i> Motif principal</label>
+                <select class="input-field" id="motive">
+                    <option value="residence">Résidence principale</option>
+                    <option value="travail">Travail / études</option>
+                    <option value="tourisme">Tourisme / visite</option>
+                    <option value="commerces">Commerces / affaires</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-street-view"></i> Ambiance rue</label>
+                <select class="input-field" id="streetFeeling">
+                    <option value="anime">Animée, passante</option>
+                    <option value="calme" selected>Calme / résidentielle</option>
+                    <option value="isole">Isole / mal éclairée</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-eval" id="evaluateBtn">
+            <i class="fas fa-shield-halos"></i> Évaluer la sécurité
+            <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <footer>
+            <i class="fas fa-database"></i> Données agrégées • simulation préventive
+        </footer>
+    </div>
+
+    <!-- Popup résultat -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup-card">
+            <div class="popup-header">
+                <h2><i class="fas fa-chart-pie"></i> Analyse de risque</h2>
+                <button class="close-popup" id="closePopup">&times;</button>
+            </div>
+            <div class="popup-content" id="popupContent">
+                <!-- Le contenu sera injecté dynamiquement par JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notre script JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
